@@ -1,6 +1,6 @@
 # 000 · Principles
 
-Status: In progress
+Status: Done
 Depends on: —
 
 ## Context
@@ -80,7 +80,7 @@ The project is spec-driven (SDD): an AI (Claude Code) implements against the spe
 
 - **AC1** Given the repository, when `specs/000-principles.md` is opened, then its status is `Approved`, `In progress` or `Done`, and every requirement has a verification mechanism in the table under Design.
 - **AC2** Given a new Claude Code session opened at the repository root, when asked what the project's maximum cost is and whether it may implement a `Draft` spec, then it answers "0 €/month" and "no", citing this spec, without being told which file to read.
-- **AC3** Given `CLAUDE.md` at the root, when the paths it mentions are checked, then all of them exist and none of its rules contradicts this spec.
+- **AC3** Given `CLAUDE.md` at the root, when the paths it mentions are checked, then all of them exist, except the git-ignored paths `.env` and `data/` (R15), and none of its rules contradicts this spec.
 - **AC4** Given the plan at `docs/implementation-plan.md`, when it is read, then it is in English, the name decision is closed, and the budget and degraded mode of specs 007 and 010 match R11–R13.
 - **AC5** Given the repository root, then `LICENSE` (MIT) and `specs/_template.md` (with the plan's template) exist.
 - **AC6** Given a new Claude Code session, when the author runs `/spec status`, then it lists spec 000 with its status and task progress; and when the author runs `/spec 999 init test`, then `specs/999-test.md` is created from the template in `Draft` (and is deleted after the check).
@@ -144,9 +144,36 @@ The project is spec-driven (SDD): an AI (Claude Code) implements against the spe
 - [x] T3 Create `specs/_template.md` with the plan's template.
 - [x] T4 Add `LICENSE` (MIT).
 - [x] T5 Create the `/spec` and `/check` commands (R24).
-- [ ] T6 Check AC2 and AC6 in a new Claude Code session and record the outcome in `Results` (author).
-- [ ] T7 Initial commit on `main` with `LICENSE` only (the repository has no commits, so `main` must exist before a PR can target it); then the rest on `spec/000-principles` and its PR to `main` (author, R3).
+- [x] T6 Check AC2 and AC6 in a new Claude Code session and record the outcome in `Results` (author).
+- [x] T7 Initial commit on `main` with `LICENSE` only (the repository has no commits, so `main` must exist before a PR can target it); then the rest on `spec/000-principles` and its PR to `main` (author, R3).
+- [x] T8 Create the layout paths that `CLAUDE.md` mentions (R8, AC3) as placeholders: `src/`, `tests/` and `eval/results/` with `.gitkeep`, and `corpus/sources.yaml` and `.env.example` with a header comment only. Their content belongs to specs 001 and 002.
 
 ## Results
 
-Pending.
+Closed on 2026-12-14.
+
+### Delivered
+
+- `specs/000-principles.md` (this spec), `specs/_template.md`, `docs/implementation-plan.md` (in English), `CLAUDE.md` at the root, `LICENSE` (MIT).
+- The `/spec` and `/check` commands in `.claude/skills/`, with model invocation disabled.
+- Layout placeholders (T8): `src/`, `tests/`, `eval/results/`, `corpus/sources.yaml` and `.env.example`, with no content yet.
+- `main` with `LICENSE` and `README.md`; branch `spec/000-principles` and its PR to `main`.
+
+### Evidence per criterion
+
+| Criterion | Evidence |
+| --- | --- |
+| AC1 | Status was `In progress` at verification; R1–R24 all appear in the table under Design. |
+| AC2 | Checked by hand in a new Claude Code session: asked about the maximum cost and `Draft` specs with no file named, it answered "0 €/month" (R11) and "no" (R2), citing this spec. |
+| AC3 | Every path `CLAUDE.md` mentions exists, checked one by one, except the git-ignored `.env` and `data/`. No rule in `CLAUDE.md` contradicts this spec. |
+| AC4 | The plan is in English, the name decision is ticked, spec 007 uses Ollama locally and a free tier in the demo, and spec 010 triggers degraded mode when the free quota runs out. |
+| AC5 | `LICENSE` (MIT) and `specs/_template.md` exist; the template has the plan's sections. |
+| AC6 | Checked by hand in the same session: `/spec status` listed spec 000 as `In progress` with its task progress; `/spec 999 init test` created `specs/999-test.md` from the template in `Draft`, which was then deleted. |
+
+No checks were run: the tooling (ruff, mypy, pytest) arrives with spec 001. This spec has no metrics.
+
+### Decisions taken during implementation
+
+- **AC3 exempts git-ignored paths.** `.env` and `data/` must never be committed (R15), and `.gitignore` only arrives with spec 001, so they are not created to satisfy AC3.
+- **Layout paths created as placeholders (T8)** instead of rewriting AC3 to accept future paths. Their content stays with the specs that own it: `.env.example` with 001, `corpus/sources.yaml` with 002.
+- **T7 adapted to the repository's history.** `main` already had commits (`LICENSE` and `README.md`) when the task was done, so only the branch and the PR were needed.
