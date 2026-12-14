@@ -47,14 +47,15 @@ Branch per spec: `spec/NNN-short-name`. PR to `main` with CI green. The spec is 
 ## Commands
 
 ```bash
-uv sync                          # install dependencies
-docker compose up -d             # PostgreSQL with pgvector
+uv sync --locked                 # install the project and dev dependencies (Python 3.12)
+docker compose up -d --wait      # PostgreSQL 17 + pgvector on 127.0.0.1:55432, no .env needed
+docker compose down -v           # stop the database and delete its volume
 uv run ruff check . && uv run ruff format --check .
 uv run mypy                      # strict type checking
 uv run pytest                    # tests (no network, model mocked), coverage >= 80 % of src/
 ```
 
-These exist once spec 001 is done. Project commands (corpus fetch, ingestion, evaluation, API) are defined by their specs; add them here when each spec is done.
+CI (`.github/workflows/ci.yml`) runs the four checks and a database job on every PR and push to `main`. Project commands (corpus fetch, ingestion, evaluation, API) are defined by their specs; add them here when each spec is done.
 
 ## Conventions
 
