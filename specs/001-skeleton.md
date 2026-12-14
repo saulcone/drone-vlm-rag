@@ -1,6 +1,6 @@
 # 001 · Skeleton
 
-Status: In progress
+Status: Done
 Depends on: 000
 
 ## Context
@@ -101,7 +101,30 @@ README.md
 
 ## Results
 
-Pending. Notes recorded during implementation:
+Closed on 2026-12-14.
+
+### Delivered
+
+- uv project `drone-vlm-rag` 0.1.0 with the package `drone_vlm_rag` (`__version__`, `py.typed`), Python 3.12 pinned, `uv.lock`, and only dev dependencies: ruff, mypy, pytest, pytest-cov.
+- Ruff (line length 100, rules `E W F I B UP SIM RUF`), strict mypy over `src` and `tests`, and pytest with an 80 % coverage threshold on `src/`, all configured in `pyproject.toml`.
+- `docker-compose.yml` with one `db` service: `pgvector/pgvector:1.0.0-pg17-trixie`, named volume `pgdata`, `pg_isready` health check, port bound to `127.0.0.1` (default `55432`), credentials from environment variables with local defaults.
+- `.gitignore` and `.env.example` (four `POSTGRES_*` variables, no values), with `tests/test_env_example.py` keeping them in sync with the compose file.
+- `.github/workflows/ci.yml` with the `checks` and `database` jobs, on every PR and push to `main`, without secrets.
+- Ruleset `branch-protection`, active on `main`: PR required (0 approvals), status checks `checks` and `database` required, deletions and force pushes blocked, no bypass actors.
+- `README.md` rewritten in UTF-8 with the development setup, and the setup commands in `CLAUDE.md`.
+
+### Evidence per criterion
+
+| Criterion | Evidence |
+| --- | --- |
+| AC1 | CI job `checks` on PR #3 (runs 49376421693, 49378146310 and 49378452163): fresh checkout, `uv sync --locked`, then the four checks, all passing. Same result locally: 7 tests, 100 % coverage of `src/`. |
+| AC2 | Manual check (T3), below. |
+| AC3 | Local check (T5), below; CI job `database` passes with no `.env` and `--wait-timeout 60` (whole job: 22 s in run 49378452163). |
+| AC4 | `tests/test_env_example.py::test_compose_variables_are_listed_in_env_example` and `::test_env_example_has_no_values`. Both were seen failing when a variable was removed from `.env.example` and when one was given a value. |
+| AC5 | `git check-ignore .env data/example.pdf` prints both paths and exits with code 0 (T4), below. |
+| AC6 | PR #3: with the ruleset active, its merge state was `BLOCKED` while CI ran on commits `f0f7075` and `f8166bb`, and `CLEAN` once `checks` and `database` passed. |
+
+### Notes recorded during implementation
 
 - **AC2** (checked by hand on 2026-12-14, T3): with a temporary module `src/drone_vlm_rag/_ac2_uncovered.py` of 10 uncovered statements, `uv run pytest` reported "Coverage failure: total of 17 is less than fail-under=80" (total 16.67 %) and exited with code 1. After deleting the module, coverage was back to 100 % and `uv run pytest` exited with code 0.
 - **AC3** (checked locally on 2026-12-14, T5): with no `.env`, `docker compose up -d --wait` reported the `db` service healthy 6 s after the command started (image already pulled); `CREATE EXTENSION IF NOT EXISTS vector;` succeeded, with pgvector 1.0.0 on PostgreSQL 17.12. Image pinned to `pgvector/pgvector:1.0.0-pg17-trixie`, the newest exact `pg17` tag on Docker Hub at implementation time.
