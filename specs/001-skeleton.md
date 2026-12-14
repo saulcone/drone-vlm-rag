@@ -91,7 +91,7 @@ README.md
 ## Tasks
 
 - [x] T1 `pyproject.toml`, `.python-version`, package `drone_vlm_rag` with `__version__` and `py.typed`, `uv.lock`. Test: `tests/test_package.py`.
-- [ ] T2 Ruff and mypy configuration; all code passes both. Serves AC1.
+- [x] T2 Ruff and mypy configuration; all code passes both. Serves AC1.
 - [ ] T3 pytest and coverage configuration with the 80 % threshold. Check AC2 by hand and note the outcome in `Results`.
 - [ ] T4 `.gitignore` and `.env.example`. Test: `tests/test_env_example.py` (AC4). Check AC5.
 - [ ] T5 `docker-compose.yml`. Check AC3 locally.
