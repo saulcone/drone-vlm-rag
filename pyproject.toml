@@ -18,3 +18,18 @@ dev = [
     "pytest-cov>=7.1.0",
     "ruff>=0.17.7",
 ]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=drone_vlm_rag --cov-report=term-missing --cov-fail-under=80"
+testpaths = ["tests"]

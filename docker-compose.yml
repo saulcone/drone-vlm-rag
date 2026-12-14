@@ -1,0 +1,23 @@
+# Local development database: PostgreSQL 17 with pgvector.
+# The defaults are local-only: the port is bound to 127.0.0.1 and the database
+# only holds public corpus data. Production credentials belong to spec 010.
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg17-trixie
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-drone_vlm_rag}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  pgdata:
