@@ -97,7 +97,7 @@ README.md
 - [x] T5 `docker-compose.yml`. Check AC3 locally.
 - [x] T6 `.github/workflows/ci.yml` with the `checks` and `database` jobs.
 - [x] T7 `README.md` (setup for development), replacing the UTF-16 placeholder from the first commit with a UTF-8 file, and the setup commands in `CLAUDE.md`.
-- [ ] T8 Protect `main`: PR required, both CI jobs required (author, AC6).
+- [x] T8 Protect `main`: PR required, both CI jobs required (author, AC6).
 
 ## Results
 
