@@ -93,7 +93,7 @@ README.md
 - [x] T1 `pyproject.toml`, `.python-version`, package `drone_vlm_rag` with `__version__` and `py.typed`, `uv.lock`. Test: `tests/test_package.py`.
 - [x] T2 Ruff and mypy configuration; all code passes both. Serves AC1.
 - [x] T3 pytest and coverage configuration with the 80 % threshold. Check AC2 by hand and note the outcome in `Results`.
-- [ ] T4 `.gitignore` and `.env.example`. Test: `tests/test_env_example.py` (AC4). Check AC5.
+- [x] T4 `.gitignore` and `.env.example`. Test: `tests/test_env_example.py` (AC4). Check AC5.
 - [x] T5 `docker-compose.yml`. Check AC3 locally.
 - [ ] T6 `.github/workflows/ci.yml` with the `checks` and `database` jobs.
 - [ ] T7 `README.md` (setup for development), replacing the UTF-16 placeholder from the first commit with a UTF-8 file, and the setup commands in `CLAUDE.md`.
@@ -105,4 +105,5 @@ Pending. Notes recorded during implementation:
 
 - **AC2** (checked by hand on 2026-12-14, T3): with a temporary module `src/drone_vlm_rag/_ac2_uncovered.py` of 10 uncovered statements, `uv run pytest` reported "Coverage failure: total of 17 is less than fail-under=80" (total 16.67 %) and exited with code 1. After deleting the module, coverage was back to 100 % and `uv run pytest` exited with code 0.
 - **AC3** (checked locally on 2026-12-14, T5): with no `.env`, `docker compose up -d --wait` reported the `db` service healthy 6 s after the command started (image already pulled); `CREATE EXTENSION IF NOT EXISTS vector;` succeeded, with pgvector 1.0.0 on PostgreSQL 17.12. Image pinned to `pgvector/pgvector:1.0.0-pg17-trixie`, the newest exact `pg17` tag on Docker Hub at implementation time.
+- **AC5** (checked on 2026-12-14, T4): `git check-ignore -v .env data/example.pdf` matched both paths (`.gitignore` lines 2 and 5) and exited with code 0.
 - **Default host port 55432** (T5): the first local run failed because port 5432 was already taken by a native PostgreSQL install and another project's container. The spec's Design was updated to make the default `55432`.
