@@ -70,7 +70,7 @@ README.md
 ### Database
 
 - Image `pgvector/pgvector` with PostgreSQL 17, pinned to an exact tag at implementation time. PostgreSQL 17 rather than 18, because free managed Postgres plans (spec 010) widely support 17 with pgvector.
-- Variables `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` and `POSTGRES_PORT`, with defaults in the compose file (`${POSTGRES_PASSWORD:-postgres}` and so on). The defaults are acceptable because the port is bound to `127.0.0.1` and the database only holds public corpus data. Production credentials are spec 010's concern.
+- Variables `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_DB` and `POSTGRES_PORT`, with defaults in the compose file (`${POSTGRES_PASSWORD:-postgres}` and so on). The default host port is `55432`, not `5432`: 5432 and 5433 are often taken by a native PostgreSQL install or another project's container, which makes `docker compose up` fail with no `.env`. The defaults are acceptable because the port is bound to `127.0.0.1` and the database only holds public corpus data. Production credentials are spec 010's concern.
 - Health check with `pg_isready`. Named volume `pgdata`.
 - The extension is not created here: creating it is part of the schema migrations (004). AC3 only checks that it is available.
 
@@ -94,7 +94,7 @@ README.md
 - [x] T2 Ruff and mypy configuration; all code passes both. Serves AC1.
 - [x] T3 pytest and coverage configuration with the 80 % threshold. Check AC2 by hand and note the outcome in `Results`.
 - [ ] T4 `.gitignore` and `.env.example`. Test: `tests/test_env_example.py` (AC4). Check AC5.
-- [ ] T5 `docker-compose.yml`. Check AC3 locally.
+- [x] T5 `docker-compose.yml`. Check AC3 locally.
 - [ ] T6 `.github/workflows/ci.yml` with the `checks` and `database` jobs.
 - [ ] T7 `README.md` (setup for development), replacing the UTF-16 placeholder from the first commit with a UTF-8 file, and the setup commands in `CLAUDE.md`.
 - [ ] T8 Protect `main`: PR required, both CI jobs required (author, AC6).
@@ -104,3 +104,5 @@ README.md
 Pending. Notes recorded during implementation:
 
 - **AC2** (checked by hand on 2026-12-14, T3): with a temporary module `src/drone_vlm_rag/_ac2_uncovered.py` of 10 uncovered statements, `uv run pytest` reported "Coverage failure: total of 17 is less than fail-under=80" (total 16.67 %) and exited with code 1. After deleting the module, coverage was back to 100 % and `uv run pytest` exited with code 0.
+- **AC3** (checked locally on 2026-12-14, T5): with no `.env`, `docker compose up -d --wait` reported the `db` service healthy 6 s after the command started (image already pulled); `CREATE EXTENSION IF NOT EXISTS vector;` succeeded, with pgvector 1.0.0 on PostgreSQL 17.12. Image pinned to `pgvector/pgvector:1.0.0-pg17-trixie`, the newest exact `pg17` tag on Docker Hub at implementation time.
+- **Default host port 55432** (T5): the first local run failed because port 5432 was already taken by a native PostgreSQL install and another project's container. The spec's Design was updated to make the default `55432`.
