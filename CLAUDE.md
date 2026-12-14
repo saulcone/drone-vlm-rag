@@ -42,7 +42,7 @@ The workflow is also available as commands (`.claude/skills/`), run only by the 
 
 **The author makes every commit, push and PR. Never run `git commit`, `git push` or open a PR, and never add yourself to git** (no `Co-Authored-By` lines, no "Generated with" lines). When work is ready, say what changed and suggest a Conventional Commit message for the author to use.
 
-Branch per spec: `spec/NNN-short-name`. PR to `main` with CI green. The spec is merged before its code.
+Branch per spec: `spec/NNN-short-name`. PR to `main` with CI green. The spec is merged before its code. When starting work on a spec, switch to its branch (create it from an up-to-date `main` if it does not exist). Stage each spec's changes with `git add` for the author to commit.
 
 ## Commands
 

@@ -14,7 +14,8 @@ Parse the arguments as `[NNN] <subcommand> [extra]`. `NNN` is a three-digit spec
 ## Rules for every subcommand
 
 - Read `specs/000-principles.md` first. It overrides everything else, including this file.
-- Never run `git commit`, `git push`, `git checkout -b` or open a PR, and never add attribution lines. When there is something to commit, end with a suggested Conventional Commit message for the author.
+- Never run `git commit`, `git push` or open a PR, and never add attribution lines. When there is something to commit, stage that spec's changes with `git add` (never caches or other specs' files) and end with a suggested Conventional Commit message for the author.
+- **Spec branch.** `init` and `implement` work on the branch `spec/NNN-short-name`, named after the spec file. Before editing anything, if the current branch is not that one: switch to it if it exists (`git switch`); otherwise create it from an up-to-date `main` (`git switch main`, `git pull --ff-only`, `git switch -c spec/NNN-short-name`). Uncommitted changes that belong to spec NNN move with the switch. Stop and ask instead if the working tree has uncommitted changes of another spec, or if `git pull` or the switch fails.
 - Everything written to the repository is in English. Reply to the author in the language they use.
 - Statuses are exactly `Draft`, `Approved`, `In progress`, `Done`. Never set `Approved` yourself: only the author approves.
 - Do not invent numbers. Any metric written to a spec must come from a file in `eval/results/` or from a test run you just did.
@@ -31,7 +32,7 @@ Print one table: spec, title, status (or `not created`), tasks `done/total`, dep
 2. Find spec NNN's row in the spec list of `docs/implementation-plan.md`. Take its title, what it delivers, its dependencies and its key acceptance criterion. If there is no row, ask the author what the spec is about.
 3. `short-name` defaults to the title in kebab-case (e.g. `001-skeleton`).
 4. Copy `specs/_template.md` to `specs/NNN-short-name.md`. Fill in the title, `Status: Draft`, `Depends on:` and a first `Context` paragraph from the plan. Put the plan's key acceptance criterion as a starting `AC1`. Leave the other sections with the template placeholders, unless the author asked you to draft them.
-5. Tell the author the branch to create (`spec/NNN-short-name`) and suggest running `/spec NNN review` once the requirements are written.
+5. Tell the author the spec was created on the branch `spec/NNN-short-name` (switched to as the spec branch rule says, before step 4) and suggest running `/spec NNN review` once the requirements are written.
 
 ## review
 
@@ -52,7 +53,7 @@ Read the spec, spec 000 and its dependencies, and the existing code it touches. 
 ## implement [Tn]
 
 1. Stop if the status is not `Approved` or `In progress` (if it is `Draft`, say so and stop). Stop if a dependency is not `Done`, unless the author confirms.
-2. If the status is `Approved`, set it to `In progress`.
+2. Switch to the spec branch as the spec branch rule says. If the status is `Approved`, set it to `In progress`.
 3. Pick `Tn`, or the first unticked task. Tasks marked `(author)` are for the author: skip them and say so.
 4. For a non-trivial task, state a short plan first. Then implement only that task, with its tests. Mock models and embeddings; no network in tests.
 5. Run the checks as `/check` describes. Fix failures caused by the change.
