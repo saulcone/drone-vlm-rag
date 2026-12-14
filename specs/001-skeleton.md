@@ -92,7 +92,7 @@ README.md
 
 - [x] T1 `pyproject.toml`, `.python-version`, package `drone_vlm_rag` with `__version__` and `py.typed`, `uv.lock`. Test: `tests/test_package.py`.
 - [x] T2 Ruff and mypy configuration; all code passes both. Serves AC1.
-- [ ] T3 pytest and coverage configuration with the 80 % threshold. Check AC2 by hand and note the outcome in `Results`.
+- [x] T3 pytest and coverage configuration with the 80 % threshold. Check AC2 by hand and note the outcome in `Results`.
 - [ ] T4 `.gitignore` and `.env.example`. Test: `tests/test_env_example.py` (AC4). Check AC5.
 - [ ] T5 `docker-compose.yml`. Check AC3 locally.
 - [ ] T6 `.github/workflows/ci.yml` with the `checks` and `database` jobs.
@@ -101,4 +101,6 @@ README.md
 
 ## Results
 
-Pending.
+Pending. Notes recorded during implementation:
+
+- **AC2** (checked by hand on 2026-12-14, T3): with a temporary module `src/drone_vlm_rag/_ac2_uncovered.py` of 10 uncovered statements, `uv run pytest` reported "Coverage failure: total of 17 is less than fail-under=80" (total 16.67 %) and exited with code 1. After deleting the module, coverage was back to 100 % and `uv run pytest` exited with code 0.
